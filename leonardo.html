@@ -197,6 +197,71 @@
     .rsvp .yes { margin-top: 1.1rem; }
     .thanks { display: none; color: var(--ink); font-size: 1.15rem; margin-top: 0.8rem; }
     .thanks.on { display: block; }
+    .party {
+      position: relative;
+      overflow: hidden;
+      margin: 0 auto;
+      max-width: 980px;
+      padding: 3.2rem 1.3rem 1rem;
+      text-align: center;
+    }
+    .party-card {
+      background: #2a211b;
+      color: #f7f1e6;
+      border-radius: 28px;
+      padding: 1.4rem 1.2rem 1.6rem;
+      position: relative;
+    }
+    .floaters {
+      display: flex;
+      justify-content: center;
+      gap: 0.7rem;
+      font-size: 1.7rem;
+      margin-bottom: 0.8rem;
+    }
+    .floaters span { display: inline-block; animation: bounce 1.6s ease-in-out infinite; }
+    .floaters span:nth-child(2) { animation-delay: 0.15s; }
+    .floaters span:nth-child(3) { animation-delay: 0.3s; }
+    .floaters span:nth-child(4) { animation-delay: 0.45s; }
+    .floaters span:nth-child(5) { animation-delay: 0.6s; }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+    .party h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.05;
+    }
+    .party p { margin-top: 0.7rem; font-size: 1.05rem; color: #f0e2cc; }
+    .party-photo {
+      margin: 1.2rem auto 0;
+      width: min(520px, 100%);
+      border-radius: 22px;
+      overflow: hidden;
+      animation: pop 0.8s ease both;
+    }
+    .party-photo img { width: 100%; display: block; object-fit: cover; max-height: 520px; object-position: center 30%; }
+    @keyframes pop {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: none; }
+    }
+    .confetti {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .confetti i {
+      position: absolute;
+      top: -10%;
+      font-style: normal;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(240deg); }
+    }
     footer { text-align: center; padding: 0 1rem 2.5rem; letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.7rem; color: var(--gold); }
 
     @media (max-width: 800px) {
@@ -225,6 +290,7 @@
       <a href="#inicio">Inicio</a>
       <a href="#coctel">Cóctel</a>
       <a href="#ceremonia">Ceremonia</a>
+      <a href="#fiesta">Fiesta</a>
       <a href="#desenguayabe">Desenguayabe</a>
       <a href="#confirmar">Confirmar</a>
     </nav>
@@ -248,6 +314,23 @@
       </div>
       <div class="photo"><img src="foto.jpg" alt="Felipe y Sarita"></div>
     </header>
+
+    <section class="party" id="fiesta">
+      <div class="party-card">
+        <div class="confetti" aria-hidden="true">
+          <i style="left:8%;animation-duration:7s">🎉</i>
+          <i style="left:22%;animation-duration:9s;animation-delay:1s">✨</i>
+          <i style="left:40%;animation-duration:8s;animation-delay:.4s">🥳</i>
+          <i style="left:58%;animation-duration:10s;animation-delay:1.4s">💃</i>
+          <i style="left:74%;animation-duration:7.5s;animation-delay:.8s">🕺</i>
+          <i style="left:88%;animation-duration:9.5s;animation-delay:.2s">🎊</i>
+        </div>
+        <div class="floaters" aria-hidden="true"><span>🎉</span><span>🥳</span><span>🥂</span><span>💃</span><span>🎶</span></div>
+        <h3>Prepárate para el modo fiesta</h3>
+        <p>Se vienen los mejores 3 días de nuestras vidas 🎉✨</p>
+        <div class="party-photo"><img src="fiesta.jpg" alt="Felipe y Sarita en modo fiesta"></div>
+      </div>
+    </section>
 
     <main>
       <article id="coctel">
@@ -338,7 +421,7 @@
     if (localStorage.getItem("leonardo-lopez-boda") === "si") showYes();
 
     const links = [...document.querySelectorAll(".nav a")];
-    const sections = ["inicio", "coctel", "ceremonia", "desenguayabe", "confirmar"].map((id) => document.getElementById(id));
+    const sections = ["inicio", "fiesta", "coctel", "ceremonia", "desenguayabe", "confirmar"].map((id) => document.getElementById(id));
     const mark = () => {
       if (!invite.classList.contains("on")) return;
       let current = sections[0].id;
