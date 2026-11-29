@@ -235,6 +235,45 @@
 
     .jump a:hover { color: var(--ink); }
 
+    .party {
+      position: relative;
+      overflow: hidden;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 3.2rem 1.3rem 0;
+      text-align: center;
+    }
+    .party-card {
+      background: #2a211b;
+      color: #f7f1e6;
+      border-radius: 28px;
+      padding: 1.4rem 1.2rem 1.6rem;
+      position: relative;
+    }
+    .floaters { display: flex; justify-content: center; gap: 0.7rem; font-size: 1.7rem; margin-bottom: 0.8rem; }
+    .floaters span { display: inline-block; animation: bounce 1.6s ease-in-out infinite; }
+    .floaters span:nth-child(2) { animation-delay: 0.15s; }
+    .floaters span:nth-child(3) { animation-delay: 0.3s; }
+    .floaters span:nth-child(4) { animation-delay: 0.45s; }
+    .floaters span:nth-child(5) { animation-delay: 0.6s; }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+    .party h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.05;
+      color: #f7f1e6;
+    }
+    .party p { margin-top: 0.7rem; font-size: 1.05rem; color: #f0e2cc; }
+    .party-photo { margin: 1.2rem auto 0; width: min(520px, 100%); border-radius: 22px; overflow: hidden; }
+    .party-photo img { width: 100%; display: block; object-fit: cover; max-height: 520px; object-position: center 30%; }
+    .confetti { position: absolute; inset: 0; pointer-events: none; }
+    .confetti i { position: absolute; top: -12%; font-style: normal; animation: fall linear infinite; }
+    @keyframes fall { to { transform: translateY(120vh) rotate(240deg); } }
+
     footer {
       text-align: center;
       padding: 0 1.5rem 4rem;
@@ -257,6 +296,7 @@
     <a href="#inicio">Inicio</a>
     <a href="#coctel">Cóctel</a>
     <a href="#ceremonia">Ceremonia</a>
+    <a href="#fiesta">Fiesta</a>
     <a href="#desenguayabe">Desenguayabe</a>
   </nav>
 
@@ -274,6 +314,23 @@
     </div>
     <div class="photo"><img src="foto.jpg" alt="Felipe y Sarita"></div>
   </header>
+
+  <section class="party" id="fiesta">
+    <div class="party-card">
+      <div class="confetti" aria-hidden="true">
+        <i style="left:8%;animation-duration:7s">🎉</i>
+        <i style="left:24%;animation-duration:9s;animation-delay:1s">✨</i>
+        <i style="left:42%;animation-duration:8s;animation-delay:.4s">🥳</i>
+        <i style="left:60%;animation-duration:10s;animation-delay:1.2s">💃</i>
+        <i style="left:76%;animation-duration:7.5s;animation-delay:.7s">🕺</i>
+        <i style="left:90%;animation-duration:9s;animation-delay:.2s">🎊</i>
+      </div>
+      <div class="floaters" aria-hidden="true"><span>🎉</span><span>🥳</span><span>🥂</span><span>💃</span><span>🎶</span></div>
+      <h2>Prepárate para el modo fiesta</h2>
+      <p>Se vienen los mejores 3 días de nuestras vidas 🎉✨</p>
+      <div class="party-photo"><img src="fiesta.jpg" alt="Felipe y Sarita en modo fiesta"></div>
+    </div>
+  </section>
 
   <main>
     <article id="coctel">
@@ -333,7 +390,7 @@
     setInterval(tick, 30000);
 
     const links = [...document.querySelectorAll(".nav a")];
-    const sections = ["inicio", "coctel", "ceremonia", "desenguayabe"].map((id) => document.getElementById(id));
+    const sections = ["inicio", "fiesta", "coctel", "ceremonia", "desenguayabe"].map((id) => document.getElementById(id));
     const mark = () => {
       let current = sections[0].id;
       sections.forEach((section) => {
