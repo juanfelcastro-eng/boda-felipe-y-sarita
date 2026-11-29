@@ -194,7 +194,8 @@
     }
     .rsvp h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.3rem; font-weight: 500; margin: 0.4rem 0 0.5rem; }
     .rsvp p { color: var(--muted); }
-    .rsvp .yes { margin-top: 1.1rem; }
+    .rsvp-actions { display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.1rem; }
+    .rsvp-actions .yes { margin: 0; }
     .thanks { display: none; color: var(--ink); font-size: 1.15rem; margin-top: 0.8rem; }
     .thanks.on { display: block; }
     .party {
@@ -375,9 +376,12 @@
     <section class="rsvp" id="confirmar">
       <p class="kicker">Tu respuesta</p>
       <h3>Leonardo, ¿nos acompañas?</h3>
-      <p>Un toque y queda tu confirmación en esta invitación.</p>
-      <button class="yes" id="confirm" type="button">Confirmo, ahí estaré</button>
-      <p class="thanks" id="thanks">Listo, Leonardo. Felipe y Sarita te esperan en Cartagena.</p>
+      <p>Tienes derecho a un acompañante.</p>
+      <div class="rsvp-actions">
+        <button class="yes" id="confirm" type="button">Confirmo, ahí estaré</button>
+        <button class="yes" id="plus" type="button">+1</button>
+      </div>
+      <p class="thanks" id="thanks"></p>
     </section>
     <footer>Cartagena · 2027</footer>
   </div>
@@ -412,13 +416,21 @@
 
     const thanks = document.getElementById("thanks");
     const confirm = document.getElementById("confirm");
-    const showYes = () => {
+    const plus = document.getElementById("plus");
+    const showYes = (withGuest) => {
+      thanks.textContent = withGuest
+        ? "Listo, Leonardo. Te esperamos con tu acompañante."
+        : "Listo, Leonardo. Felipe y Sarita te esperan en Cartagena.";
       thanks.classList.add("on");
       confirm.hidden = true;
-      localStorage.setItem("leonardo-lopez-boda", "si");
+      plus.hidden = withGuest;
+      localStorage.setItem("leonardo-lopez-boda", withGuest ? "si+1" : "si");
     };
-    confirm.addEventListener("click", showYes);
-    if (localStorage.getItem("leonardo-lopez-boda") === "si") showYes();
+    confirm.addEventListener("click", () => showYes(false));
+    plus.addEventListener("click", () => showYes(true));
+    const saved = localStorage.getItem("leonardo-lopez-boda");
+    if (saved === "si+1") showYes(true);
+    else if (saved === "si") showYes(false);
 
     const links = [...document.querySelectorAll(".nav a")];
     const sections = ["inicio", "fiesta", "coctel", "ceremonia", "desenguayabe", "confirmar"].map((id) => document.getElementById(id));
